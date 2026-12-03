@@ -1,4 +1,4 @@
-
+#include <time.h>
 #include "Game.h"
 // rotate the paddles in the Data folder
 
@@ -25,10 +25,10 @@ bool Game::init()
   ball.setPosition({ 540, 360 });
   ball.setScale({ 0.25, 0.25 });
 
-  paddleRed.setPosition({ 475, 25 });
-  paddleBlue.setPosition({ 475, 675});
-  paddleRed.setScale({ 1.5, 1 });
-  paddleBlue.setScale({ 1.5, 1 });
+  paddleRed.setPosition({ 60, 300});
+  paddleBlue.setPosition({ 1000, 300});
+  paddleRed.setScale({ 1, 1.5 });
+  paddleBlue.setScale({ 1, 1.5 });
 
   player1Score.setFillColor(sf::Color::Red);
   player1Score.setPosition({ 237.5, 350 });
@@ -49,11 +49,12 @@ void Game::update(float dt)
   deltaTime = dt;
   if (in_menu == false)
   {
+     
       if (
-        (ball.getPosition().x >
-         (window.getSize().x - ball.getGlobalBounds().size.x)) || (ball.getPosition().x < 0))
+        (ball.getPosition().y >
+         (window.getSize().y - ball.getGlobalBounds().size.y)) || (ball.getPosition().y < 0))
       {
-        reverseX = !reverseX;
+        reverseY = !reverseY;
       }
 
       if (reverseX)
@@ -66,15 +67,15 @@ void Game::update(float dt)
       }
       // up and down reverse
       if (
-        (ball.getPosition().y >
-         window.getSize().y - ball.getGlobalBounds().size.y))
+        (ball.getPosition().x >
+         window.getSize().x - ball.getGlobalBounds().size.x))
       {
         //reverseY = !reverseY;
         player_1_score++;
         spawn();
         return;
       }
-      else if (ball.getPosition().y < 0) // needs to rejoin above if statement
+      else if (ball.getPosition().x < 0) // needs to rejoin above if statement
       {
         player_2_score++;
         spawn();
@@ -83,13 +84,13 @@ void Game::update(float dt)
  
       if (collisionCheck(ball, paddleRed))
       {
-       reverseY = !reverseY;
+       reverseX = !reverseX;
         std::cout << "Collided";
    
       }
       if (collisionCheck(ball, paddleBlue))
       {
-         reverseY = !reverseY;
+         reverseX = !reverseX;
         std::cout << "Collided";
       }
  
@@ -136,20 +137,20 @@ void Game::keyPressed(sf::Event::KeyPressed keyPressEvent)
 {
   if (keyPressEvent.scancode == sf::Keyboard::Scancode::Left)
   {
-      paddleBlue.move({ -1.0f * speed * deltaTime, 0 });
+      paddleBlue.move({ 0, speed * deltaTime * -1.0f });
   }
   else if (keyPressEvent.scancode == sf::Keyboard::Scancode::Right)
   {
-    paddleBlue.move({ 1.0f * speed * deltaTime, 0 });
+    paddleBlue.move({ 0, speed * deltaTime * 1.0f });
 
   }
   if (keyPressEvent.scancode == sf::Keyboard::Scancode::A)
   {
-    paddleRed.move({ -1.0f * speed * deltaTime, 0 });
+    paddleRed.move({ 0, speed * deltaTime * -1.0f });
   }
   else if (keyPressEvent.scancode == sf::Keyboard::Scancode::D)
   {
-    paddleRed.move({ 1.0f * speed * deltaTime, 0 });
+    paddleRed.move({ 0, speed * deltaTime * 1.0f });
   }
 
   else if (keyPressEvent.scancode == sf::Keyboard::Scancode::Enter)
@@ -185,6 +186,7 @@ void Game::keyPressed(sf::Event::KeyPressed keyPressEvent)
  
    void Game::spawn()
   {
+   
     ball.setPosition({ 540, 360 });
     return;
   }
