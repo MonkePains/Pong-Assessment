@@ -54,17 +54,21 @@ void Game::update(float dt)
         (ball.getPosition().y >
          (window.getSize().y - ball.getGlobalBounds().size.y)) || (ball.getPosition().y < 0))
       {
-        reverseY = !reverseY;
+        //reverseY = !reverseY;
+        ball_direction.y *= -1;
       }
 
-      if (reverseX)
-      {
-        ball.move({ -ballSpeed * dt, 0 });
-      }
-      else
-      {
-        ball.move({ ballSpeed * dt, 0 });
-      }
+      //if (reverseX)
+      //{
+      //  ball.move({ -ballSpeed * dt * ball_direction.x, 0 });
+      //}
+      //else
+      //{
+      //  ball.move({ ballSpeed * dt * ball_direction.x, 0 });
+      //}
+      
+      ball.move({ ballSpeed * dt * ball_direction.x, 0 });
+      
       // up and down reverse
       if (
         (ball.getPosition().x >
@@ -84,25 +88,29 @@ void Game::update(float dt)
  
       if (collisionCheck(ball, paddleRed))
       {
-       reverseX = !reverseX;
+        ball_direction.x *= -1;
+       //reverseX = !reverseX;
         std::cout << "Collided";
    
       }
       if (collisionCheck(ball, paddleBlue))
       {
-         reverseX = !reverseX;
+        ball_direction.x *= -1;
+         //reverseX = !reverseX;
         std::cout << "Collided";
       }
  
        std::cout << reverseY;
-      if (reverseY)
+      ball.move({ 0, ballSpeed * dt * ball_direction.y });
+       
+       /*f (reverseY)
       {
-        ball.move({ 0, -ballSpeed*dt });
+        ball.move({ 0, ballSpeed * dt * -ball_direction.y });
       }
       else
       {
-        ball.move({ 0, ballSpeed * dt });
-      }
+        ball.move({ 0, ballSpeed * dt * ball_direction.y });
+      }*/
   }
   else
   {
@@ -137,7 +145,7 @@ void Game::keyPressed(sf::Event::KeyPressed keyPressEvent)
 {
   if (keyPressEvent.scancode == sf::Keyboard::Scancode::Left)
   {
-      paddleBlue.move({ 0, speed * deltaTime * -1.0f });
+    paddleBlue.move({ 0, speed * deltaTime * -1.0f });
   }
   else if (keyPressEvent.scancode == sf::Keyboard::Scancode::Right)
   {
@@ -176,9 +184,33 @@ void Game::keyPressed(sf::Event::KeyPressed keyPressEvent)
         sprite1.getPosition().x &&
       sprite.getPosition().y + sprite.getGlobalBounds().size.y >
         sprite1.getPosition().y)
+    {
+      if (
+        sprite.getGlobalBounds().getCenter().y <
+        sprite1.getGlobalBounds().getCenter().y)
       {
-        return true;
+          ball_direction.y = -1;
       }
+      else if (
+        sprite.getGlobalBounds().getCenter().y >
+        sprite1.getGlobalBounds().getCenter().y)
+      {
+        ball_direction.y = 1;
+      }
+        ////if (sprite.getGlobalBounds().size.y / 2 + sprite.getPosition().y <
+        ////    sprite1.getGlobalBounds().size.y / 2 + sprite1.getPosition().y)
+        ////{
+        ////  //ball_direction.y = -1;
+        ////}
+        //else if (
+        //    sprite.getGlobalBounds().size.y / 2 + sprite.getPosition().y >
+        //    sprite1.getGlobalBounds().size.y / 2 + sprite1.getPosition().y)
+        //{
+        //  ball_direction.y *= -1;
+        //  //ball_direction.y = -1;
+        //}
+        return true;
+    }
      
 
     return false;

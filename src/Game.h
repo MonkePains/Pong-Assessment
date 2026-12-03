@@ -18,7 +18,7 @@ class Game
     void keyReleased(sf::Event::KeyReleased keyreleasedevent);
     void spawn();
 
-	Vector ball_direction = Vector(3, 5);
+	Vector ball_direction = Vector(1, 1);
 
 	float deltaTime;
     int player_1_score = 0;
@@ -46,7 +46,7 @@ class Game
 	bool reverseX = false;
     bool reverseY = false;
 
-	float ballSpeed = 200;
+	float ballSpeed = 300;
 	float speed = 3000;
  
 };
