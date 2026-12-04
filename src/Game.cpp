@@ -17,9 +17,11 @@ bool Game::init()
 {
   bool in_menu = true;
 
-  menu_text.setPosition(
-    { window.getSize().x / 2 - menu_text.getGlobalBounds().size.x / 2, 50 });
-
+  menu_text.setPosition({ window.getSize().x / 2 - menu_text.getGlobalBounds().size.x / 2, 50 });
+  play_option.setPosition({ 300, 200 });
+  quit_option.setPosition({ 700, 200 });
+  play_option.setFillColor(sf::Color::Blue);
+  quit_option.setFillColor(sf::Color::Red);
 
 
   ball.setPosition({ 540, 360 });
@@ -123,6 +125,8 @@ void Game::render()
     if (in_menu)
     {
       window.draw(menu_text);
+      window.draw(play_option);
+      window.draw(quit_option);
     }
     else
     {
@@ -143,34 +147,59 @@ void Game::mouseClicked(sf::Event event)
 
 void Game::keyPressed(sf::Event::KeyPressed keyPressEvent)
 {
-  if (keyPressEvent.scancode == sf::Keyboard::Scancode::Left)
+  if (in_menu = true)
   {
-    paddleBlue.move({ 0, speed * deltaTime * -1.0f });
-  }
-  else if (keyPressEvent.scancode == sf::Keyboard::Scancode::Right)
-  {
-    paddleBlue.move({ 0, speed * deltaTime * 1.0f });
-
-  }
-  if (keyPressEvent.scancode == sf::Keyboard::Scancode::A)
-  {
-    paddleRed.move({ 0, speed * deltaTime * -1.0f });
-  }
-  else if (keyPressEvent.scancode == sf::Keyboard::Scancode::D)
-  {
-    paddleRed.move({ 0, speed * deltaTime * 1.0f });
-  }
-
-  else if (keyPressEvent.scancode == sf::Keyboard::Scancode::Enter)
-  {
-    if (play_selected)
+    if (
+      (keyPressEvent.scancode == sf::Keyboard::Scancode::Left) ||
+      (keyPressEvent.scancode == sf::Keyboard::Scancode::Right))
     {
-      in_menu = false;
+      play_selected = !play_selected;
+
+      if (play_selected)
+      {
+        play_option.setString(">Play<");
+        quit_option.setString("Quit");
+      }
+      else
+      {
+        play_option.setString("Play");
+        quit_option.setString(">Quit<");
+      }
     }
-    else
+    else if (keyPressEvent.scancode == sf::Keyboard::Scancode::Enter)
     {
-      window.close();
+      if (play_selected)
+      {
+        in_menu = false;
+      }
+      else
+      {
+        window.close();
+      }
     }
+  }
+  else
+  {
+    if (keyPressEvent.scancode == sf::Keyboard::Scancode::Up)
+    {
+      paddleBlue.move({ 0, speed * deltaTime * -1.0f });
+    }
+    else if (keyPressEvent.scancode == sf::Keyboard::Scancode::Down)
+    {
+      paddleBlue.move({ 0, speed * deltaTime * 1.0f });
+    }
+    if (keyPressEvent.scancode == sf::Keyboard::Scancode::W)
+    {
+      paddleRed.move({ 0, speed * deltaTime * -1.0f });
+    }
+    else if (keyPressEvent.scancode == sf::Keyboard::Scancode::S)
+    {
+      paddleRed.move({ 0, speed * deltaTime * 1.0f });
+    }
+  }
+  if (keyPressEvent.scancode == sf::Keyboard::Scancode::Escape)
+  {
+      
   }
 }
 
@@ -197,18 +226,7 @@ void Game::keyPressed(sf::Event::KeyPressed keyPressEvent)
       {
         ball_direction.y = 1;
       }
-        ////if (sprite.getGlobalBounds().size.y / 2 + sprite.getPosition().y <
-        ////    sprite1.getGlobalBounds().size.y / 2 + sprite1.getPosition().y)
-        ////{
-        ////  //ball_direction.y = -1;
-        ////}
-        //else if (
-        //    sprite.getGlobalBounds().size.y / 2 + sprite.getPosition().y >
-        //    sprite1.getGlobalBounds().size.y / 2 + sprite1.getPosition().y)
-        //{
-        //  ball_direction.y *= -1;
-        //  //ball_direction.y = -1;
-        //}
+    
         return true;
     }
      
@@ -220,5 +238,6 @@ void Game::keyPressed(sf::Event::KeyPressed keyPressEvent)
   {
    
     ball.setPosition({ 540, 360 });
+
     return;
   }

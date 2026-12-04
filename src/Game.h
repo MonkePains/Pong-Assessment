@@ -39,14 +39,16 @@ class Game
     sf::Text player2Score{ font, "0", 50 };
 
 	bool in_menu;
-    sf::Text menu_text{ font, "Press Enter to Play ", 50 };
+    sf::Text menu_text{ font, "PONG", 50 };
+    sf::Text play_option{ font, "Play", 30 };
+    sf::Text quit_option{ font, "Quit", 30 };
 
 	bool play_selected = true;
 
 	bool reverseX = false;
     bool reverseY = false;
 
-	float ballSpeed = 300;
+	float ballSpeed = 400;
 	float speed = 3000;
  
 };
