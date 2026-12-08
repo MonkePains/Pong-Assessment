@@ -1,6 +1,6 @@
 #include <time.h>
 #include "Game.h"
-// rotate the paddles in the Data folder
+
 
 Game::Game(sf::RenderWindow& game_window)
   : window(game_window)
@@ -113,6 +113,22 @@ void Game::update(float dt)
       {
         ball.move({ 0, ballSpeed * dt * ball_direction.y });
       }*/
+      if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
+      {
+        paddleBlue.move({ 0, speed * deltaTime * -1.0f });
+      }
+     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
+      {
+        paddleBlue.move({ 0, speed * deltaTime * 1.0f });
+      }
+      if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up))
+      {
+        paddleRed.move({ 0, speed * deltaTime * -1.0f });
+      }
+      if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down))
+      {
+        paddleRed.move({ 0, speed * deltaTime * 1.0f });
+      }
   }
   else
   {
@@ -147,61 +163,42 @@ void Game::mouseClicked(sf::Event event)
 
 void Game::keyPressed(sf::Event::KeyPressed keyPressEvent)
 {
-  if (in_menu = true)
+  if (
+    (keyPressEvent.scancode == sf::Keyboard::Scancode::Left) ||
+    (keyPressEvent.scancode == sf::Keyboard::Scancode::Right))
   {
-    if (
-      (keyPressEvent.scancode == sf::Keyboard::Scancode::Left) ||
-      (keyPressEvent.scancode == sf::Keyboard::Scancode::Right))
-    {
-      play_selected = !play_selected;
+    play_selected = !play_selected;
 
-      if (play_selected)
-      {
-        play_option.setString(">Play<");
-        quit_option.setString("Quit");
-      }
-      else
-      {
-        play_option.setString("Play");
-        quit_option.setString(">Quit<");
-      }
-    }
-    else if (keyPressEvent.scancode == sf::Keyboard::Scancode::Enter)
+    if (play_selected)
     {
-      if (play_selected)
-      {
-        in_menu = false;
-      }
-      else
-      {
-        window.close();
-      }
+      play_option.setString(">Play<");
+      quit_option.setString("Quit");
+    }
+    else
+    {
+      play_option.setString("Play");
+      quit_option.setString(">Quit<");
     }
   }
-  else
+  else if (keyPressEvent.scancode == sf::Keyboard::Scancode::Enter)
   {
-    if (keyPressEvent.scancode == sf::Keyboard::Scancode::Up)
+    if (play_selected)
     {
-      paddleBlue.move({ 0, speed * deltaTime * -1.0f });
+      in_menu = false;
     }
-    else if (keyPressEvent.scancode == sf::Keyboard::Scancode::Down)
+    else
     {
-      paddleBlue.move({ 0, speed * deltaTime * 1.0f });
-    }
-    if (keyPressEvent.scancode == sf::Keyboard::Scancode::W)
-    {
-      paddleRed.move({ 0, speed * deltaTime * -1.0f });
-    }
-    else if (keyPressEvent.scancode == sf::Keyboard::Scancode::S)
-    {
-      paddleRed.move({ 0, speed * deltaTime * 1.0f });
+      window.close();
     }
   }
-  if (keyPressEvent.scancode == sf::Keyboard::Scancode::Escape)
-  {
-      
-  }
+
+
+
+  //if (keyPressEvent.scancode == sf::Keyboard::Scancode::Escape)
+  //{
+  //}
 }
+
 
   bool Game::collisionCheck(sf::Sprite sprite, sf::Sprite sprite1)
   {

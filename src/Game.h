@@ -49,7 +49,7 @@ class Game
     bool reverseY = false;
 
 	float ballSpeed = 400;
-	float speed = 3000;
+	float speed = 500;
  
 };
 
