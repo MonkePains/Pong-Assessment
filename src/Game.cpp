@@ -37,6 +37,7 @@ bool Game::init()
 
   player2Score.setFillColor(sf::Color::Blue);
   player2Score.setPosition({712.5, 350});
+  quitGuide.setPosition({ 800, 30 });
 
 
 	return true;
@@ -113,19 +114,19 @@ void Game::update(float dt)
       {
         ball.move({ 0, ballSpeed * dt * ball_direction.y });
       }*/
-      if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
+      if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up))
       {
         paddleBlue.move({ 0, speed * deltaTime * -1.0f });
       }
-     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
+     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down))
       {
         paddleBlue.move({ 0, speed * deltaTime * 1.0f });
       }
-      if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up))
+      if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
       {
         paddleRed.move({ 0, speed * deltaTime * -1.0f });
       }
-      if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down))
+      if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
       {
         paddleRed.move({ 0, speed * deltaTime * 1.0f });
       }
@@ -143,6 +144,14 @@ void Game::render()
       window.draw(menu_text);
       window.draw(play_option);
       window.draw(quit_option);
+      if (player_1_score == 5)
+      {
+        window.draw(p1Win);
+      }
+      else if (player_2_score == 5)
+      {
+        window.draw(p2Win);
+      }
     }
     else
     {
@@ -151,6 +160,8 @@ void Game::render()
       window.draw(ball);
       window.draw(player1Score);
       window.draw(player2Score);
+      window.draw(quitGuide);
+   
     }
 }
 
@@ -185,6 +196,8 @@ void Game::keyPressed(sf::Event::KeyPressed keyPressEvent)
     if (play_selected)
     {
       in_menu = false;
+      player_1_score = 0;
+      player_2_score = 0;
     }
     else
     {
@@ -194,9 +207,11 @@ void Game::keyPressed(sf::Event::KeyPressed keyPressEvent)
 
 
 
-  //if (keyPressEvent.scancode == sf::Keyboard::Scancode::Escape)
-  //{
-  //}
+  if (keyPressEvent.scancode == sf::Keyboard::Scancode::Escape)
+  {
+    in_menu = true;
+    spawn();
+  }
 }
 
 
@@ -236,5 +251,13 @@ void Game::keyPressed(sf::Event::KeyPressed keyPressEvent)
    
     ball.setPosition({ 540, 360 });
 
+    if (player_1_score == 5)
+    {
+      in_menu = true;
+    }
+    else if (player_2_score == 5)
+    {
+      in_menu = true;
+    }
     return;
   }

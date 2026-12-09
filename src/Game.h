@@ -37,11 +37,15 @@ class Game
     sf::Font font{ "../Data/Fonts/OpenSans-Bold.ttf" };
     sf::Text player1Score { font, "0" , 50};
     sf::Text player2Score{ font, "0", 50 };
+    sf::Text quitGuide{ font, "Press ESC to quit", 30 };
+    sf::Text p1Win{ font, "Player 1 Wins", 50 };
+    sf::Text p2Win{ font, "Player 2 Wins", 50 };
 
 	bool in_menu;
     sf::Text menu_text{ font, "PONG", 50 };
     sf::Text play_option{ font, "Play", 30 };
     sf::Text quit_option{ font, "Quit", 30 };
+
 
 	bool play_selected = true;
 
